@@ -27,7 +27,7 @@ class UserProfileForm(forms.ModelForm):
 class DisasterReportForm(forms.ModelForm):
     class Meta:
         model = DisasterReport
-        fields = ['disaster_type', 'location', 'gps_coordinates', 'severity']
+        fields = ['disaster_type', 'gps_coordinates', 'severity']
         widgets = {
             'gps_coordinates': forms.TextInput(attrs={'id': 'gps_coordinates'}),
         }

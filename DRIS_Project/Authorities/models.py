@@ -15,7 +15,7 @@ class VolunteerAssignment(models.Model):
         ('assigned', 'Assigned'),
         ('in_progress', 'In Progress'),
         ('completed', 'Completed'),
-    ], default='assigned')
+    ], default='Assigned')
 
     def __str__(self):
         return f"{self.volunteer.username} assigned to {self.task_description}"

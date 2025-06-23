@@ -78,3 +78,9 @@ def edit_shelter(request, shelter_id):
     else:
         form = ShelterForm(instance=shelter)
     return render(request, 'edit_shelter.html', {'form': form, 'shelter': shelter})
+
+@login_required
+def delete_disaster(request, disaster_id):
+    report = get_object_or_404(DisasterReport, id=disaster_id)
+    report.delete()
+    return redirect('authority_dashboard')

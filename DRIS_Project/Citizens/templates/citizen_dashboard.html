@@ -29,7 +29,13 @@
 
     <ul>
         {% for disaster in disasters %}
-            <li>{{ disaster.timestamp|date:"Y-m-d H:i" }} - {{ disaster.get_disaster_type_display }} at {{ disaster.location }} (Severity: {{ disaster.severity }})</li>
+            <li>
+                Severity: {{ disaster.severity }}<br>
+                Disaster Type: {{ disaster.get_disaster_type_display }} <br>
+                GPS Coordinates: {{ disaster.gps_coordinates }} <br>
+                Time Created: {{ disaster.timestamp|date:"F j, Y, g:i a" }}
+            </li>
+        <br>
         {% empty %}
             <li>No disasters found.</li>
         {% endfor %}
@@ -58,9 +64,11 @@
                 Request Status: {{ aid_item.status }}<br>
                 Description: {{ aid_item.description }}<br>
                 Aid Type: {{ aid_item.aid_type }}<br>
-                Needed location: {{ aid_item.disaster.location }}<br>
+                Needed location: {{ aid_item.disaster.gps_coordinates }}<br>
                 Date Requested: {{ aid_item.date_requested|date:"F j, Y, g:i a" }}
             </li>
+        <br>
+
         {% empty %}
             <li>No aid found.</li>
         {% endfor %}

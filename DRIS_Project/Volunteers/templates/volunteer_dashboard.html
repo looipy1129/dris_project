@@ -30,9 +30,9 @@
             <li>
                 <strong>Task:</strong> {{ task.task_description }}<br>
                 <strong>Disaster:</strong> {{ task.disaster }}<br>
-                <strong>Aid Request:</strong> {{ task.aid_request }} - {{ task.aid_request.description }}<br>
+                <strong>Aid Request:</strong> {{ task.aid_request.aid_type }} - {{ task.aid_request.description }}<br>
                 <strong>Status:</strong> {{ task.status }}<br>
-                <strong>Assigned At:</strong> {{ task.assigned_at|date:"Y-m-d H:i" }}<br><br>
+                <strong>Assigned At:</strong> {{ task.assigned_at|date:"F j, Y, g:i a" }}<br><br>
 
                 {% if task.status != "Completed" %}
                     <form method="post" action="{% url 'complete_task' task.id %}">

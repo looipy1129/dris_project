@@ -18,7 +18,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from Citizens.views import register,custom_login,citizen_dash,report_disaster,request_aid
-from Authorities.views import auth_dash,assign_volunteer,add_shelter,edit_shelter,deactivate_user
+from Authorities.views import auth_dash,assign_volunteer,add_shelter,edit_shelter,deactivate_user,delete_disaster
 from Volunteers.views import volunteer_dash,register_availability,complete_task
 from django.contrib.auth.views import LogoutView
 
@@ -31,14 +31,15 @@ urlpatterns = [
     path('logout/', LogoutView.as_view(next_page='login'), name='logout'),
     path('citizens/', include(('Citizens.urls','Citizens'),namespace='Citizens')),
     path('citizens/citizen_dash', citizen_dash, name='citizen_dashboard'),
+    path('citizens/report/', report_disaster, name='report_disaster'),
+    path('citizens/aid-request/', request_aid, name='request_aid'),
     path('authorities/', include(('Authorities.urls','Authorities'),namespace='Authorities')),
     path('authorities/add_shelter/', add_shelter, name='add_shelter'),
     path('authorities/edit_shelter/<int:shelter_id>/', edit_shelter, name='edit_shelter'),
-    path('citizens/report/', report_disaster, name='report_disaster'),
-    path('citizens/aid-request/', request_aid, name='request_aid'),
     path('deactivate_user/<int:user_id>/', deactivate_user, name='deactivate_user'),
     path('authorities/auth_dash', auth_dash, name='authority_dashboard'),
     path('authorities/assign_volunteer/<int:aid_id>/', assign_volunteer, name='assign_volunteer'),
+    path('delete_disaster/<int:disaster_id>/', delete_disaster, name='delete_disaster'),
     path('volunteers/', include(('Volunteers.urls','Volunteers'),namespace='Volunteers')),
     path('volunteers/volunteer_dash', volunteer_dash, name='volunteer_dashboard'),
     path('volunteers/register/', register_availability, name='register_availability'),

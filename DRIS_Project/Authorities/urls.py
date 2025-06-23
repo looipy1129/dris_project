@@ -31,4 +31,6 @@ urlpatterns = [
     path('add_shelter/', views.add_shelter, name='add_shelter'),
     path('edit_shelter/<int:shelter_id>/', views.edit_shelter, name='edit_shelter'),
     path('deactivate_user/<int:user_id>/', views.deactivate_user, name='deactivate_user'),
+    path('delete_disaster/<int:disaster_id>/', views.delete_disaster, name='delete_disaster'),
+
 ]

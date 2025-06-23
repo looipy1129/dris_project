@@ -25,13 +25,12 @@ class DisasterReport(models.Model):
 
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     disaster_type = models.CharField(max_length=20, choices=DISASTER_TYPES)
-    location = models.CharField(max_length=255)
     gps_coordinates = models.CharField(max_length=100)
     severity = models.IntegerField()
     timestamp = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"{self.get_disaster_type_display()} - {self.location}"
+        return f"{self.get_disaster_type_display()} - {self.gps_coordinates}"
 
 class AidRequest(models.Model):
     AID_TYPES = [

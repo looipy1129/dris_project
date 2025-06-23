@@ -56,7 +56,14 @@
     {% for d in disasters %}
         <li>
             Severity: {{ d.severity }} <br>
-            Disaster Type: {{ d.disaster_type }} - {{ d.location }} ({{ d.timestamp|date:"Y-m-d" }})</li>
+            Disaster Type: {{ d.disaster_type }} <br>
+            GPS Coordinates: {{ d.gps_coordinates }} <br>
+            Time created: {{ d.timestamp|date:"F j, Y, g:i a" }}<br>
+            <form method="post" action="{% url 'delete_disaster' d.id %}" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this report?');">
+                {% csrf_token %}
+                <button type="submit">Delete</button>
+            </form>
+        </li>
         <br>
     {% endfor %}
 </ul>
