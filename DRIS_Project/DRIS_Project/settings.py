@@ -1,3 +1,4 @@
+# Looi Pei Yi 24071719
 """
 Django settings for DRIS_Project project.
 
