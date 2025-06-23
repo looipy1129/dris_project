@@ -1,0 +1,27 @@
+<!-- Looi Pei Yi 24071719 -->
+{% extends "base.html" %}
+{% block subtitle %}<a href="{% url 'authority_dashboard' %}">Back to Dashboard</a>{% endblock %}
+
+{% block content %}
+
+
+<h3>Assign Volunteer for: {{ aid_request.aid_type }} - {{ aid_request.description }}</h3>
+
+<form method="post">
+    {% csrf_token %}
+    <label>Select Volunteer:</label>
+    <select name="volunteer_id">
+        {% for v in volunteers %}
+            <option value="{{ v.user.id }}">
+                {{ v.user.username }} - Skills: {{ v.skills }} | Availability: {{ v.availability }}
+            </option>
+        {% endfor %}
+    </select><br><br>
+
+    <label>Task Description:</label>
+    <input type="text" name="task_description" required><br><br>
+
+    <button type="submit">Assign</button>
+</form>
+
+{% endblock %}

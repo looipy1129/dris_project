@@ -1,0 +1,97 @@
+<!-- Looi Pei Yi 24071719 -->
+{% extends "base.html" %}
+{% block subtitle %}
+<div style="display: flex; align-items: center; gap: 50px;">
+    <span>Authority Dashboard</span>
+    <form action="{% url 'logout' %}" method="post" style="margin: 0;">
+        {% csrf_token %}
+        <button type="submit" style="padding: 4px 10px;">Logout</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block content %}
+<div style="display: flex; gap: 40px; justify-content: space-between;">
+  <div style="flex: 1;">
+      <h3>All Registered Users</h3>
+<ul>
+  {% for user in users %}
+    <li>
+      <div style="display: flex; align-items: center; gap: 20px;">
+        <span>{{ user.username }} | {{ user.email }} | Role: {{ user.userprofile.role }}</span>
+
+        {% if user.is_active %}
+        <form method="post" action="{% url 'deactivate_user' user.id %}" style="margin: 0;" onsubmit="return confirm('Are you sure you want to deactivate this user?');">
+            {% csrf_token %}
+            <button type="submit" >Deactivate</button>
+        </form>
+        {% else %}
+        <span style="color: gray;">Account is deactivated</span>
+        {% endif %}
+      </div>
+        <br>
+    </li>
+  {% endfor %}
+
+</ul>
+<h3>Aid Requests</h3>
+<ul>
+    {% for aid in aid_requests %}
+        <li>
+            Aid Type: {{ aid.aid_type }} - {{ aid.description }} <br>
+            Aid Status: {{ aid.status }}
+            {% if aid.status != "Completed" %}
+                <a href="{% url 'assign_volunteer' aid.id %}"><button>Assign Volunteer</button> </a>
+            {% endif %}
+        </li>
+        <br>
+    {% empty %}
+        <li>No aid requests found.</li>
+
+    {% endfor %}
+</ul>
+
+<h3>Disaster Reports</h3>
+<ul>
+    {% for d in disasters %}
+        <li>
+            Severity: {{ d.severity }} <br>
+            Disaster Type: {{ d.disaster_type }} - {{ d.location }} ({{ d.timestamp|date:"Y-m-d" }})</li>
+        <br>
+    {% endfor %}
+</ul>
+  </div>
+  <div style="flex: 1;">
+
+<div style="display: flex; align-items: center; gap: 20px;">
+    <h3 style="margin: 0;">Shelters</h3>
+    <a href="{% url 'add_shelter' %}">
+        <button>Add Shelter</button>
+    </a>
+</div>
+<ul>
+    {% for shelter in shelters %}
+        <li>
+            Shelter Name:{{ shelter.name }} ({{ shelter.location }}) <br>
+            Capacity: {{ shelter.capacity }}<br>
+            Occupied: {{ shelter.current_occupancy }}<br>
+            Available: {{ shelter.available_space }}<br>
+            <a href="{% url 'edit_shelter' shelter.id %}"><button>Edit</button> </a><br><br>
+        </li>
+    {% empty %}
+        <li>No shelters available.</li>
+    {% endfor %}
+
+</ul>
+<h3>Volunteer Assignments</h3>
+<ul>
+    {% for task in assignments %}
+        <li>
+            {{ task.volunteer.username }} → {{ task.task_description }}
+            | {{ task.status }} | for {{ task.aid_request.aid_type }}
+        </li>
+    {% endfor %}
+</ul>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,72 @@
+<!-- Looi Pei Yi 24071719 -->
+{% extends "base.html" %}
+
+{% block subtitle %}
+<div style="display: flex; align-items: center; gap: 50px;">
+    <span>Citizen Dashboard</span>
+    <form action="{% url 'logout' %}" method="post" style="margin: 0;">
+        {% csrf_token %}
+        <button type="submit" style="padding: 4px 10px;">Logout</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block content %}
+<div style="display: flex; gap: 40px; justify-content: space-between;">
+  <div style="flex: 1;">
+<h3>Disaster List</h3>
+    <form method="get">
+        <label><strong>Filter Disasters by Type:</strong></label>
+        <select name="disaster_type">
+            <option value="">All</option>
+            <option value="flood" {% if request.GET.disaster_type == "flood" %}selected{% endif %}>Flood</option>
+            <option value="landslide" {% if request.GET.disaster_type == "landslide" %}selected{% endif %}>Landslide</option>
+            <option value="haze" {% if request.GET.disaster_type == "haze" %}selected{% endif %}>Haze</option>
+        </select>
+        <input type="hidden" name="aid_type" value="{{ request.GET.aid_type }}">
+        <button type="submit">Filter</button>
+    </form>
+
+    <ul>
+        {% for disaster in disasters %}
+            <li>{{ disaster.timestamp|date:"Y-m-d H:i" }} - {{ disaster.get_disaster_type_display }} at {{ disaster.location }} (Severity: {{ disaster.severity }})</li>
+        {% empty %}
+            <li>No disasters found.</li>
+        {% endfor %}
+    </ul>
+      <a href="{% url 'report_disaster' %}"><button>Report Disaster</button></a>
+  </div>
+
+  <div style="flex: 1;">
+<h3>Aid Request List</h3>
+    <form method="get">
+        <label><strong>Filter Aid Requests by Type:</strong></label>
+        <select name="aid_type">
+            <option value="">All</option>
+            <option value="food" {% if request.GET.aid_type == "food" %}selected{% endif %}>Food</option>
+            <option value="shelter" {% if request.GET.aid_type == "shelter" %}selected{% endif %}>Shelter</option>
+            <option value="rescue" {% if request.GET.aid_type == "rescue" %}selected{% endif %}>Rescue</option>
+        </select>
+        <input type="hidden" name="disaster_type" value="{{ request.GET.disaster_type }}">
+        <button type="submit">Filter</button>
+    </form>
+
+    <ul>
+        {% for aid_item in aid %}
+            <li>
+                [Disaster Severity: {{ aid_item.disaster.severity }}]<br>
+                Request Status: {{ aid_item.status }}<br>
+                Description: {{ aid_item.description }}<br>
+                Aid Type: {{ aid_item.aid_type }}<br>
+                Needed location: {{ aid_item.disaster.location }}<br>
+                Date Requested: {{ aid_item.date_requested|date:"F j, Y, g:i a" }}
+            </li>
+        {% empty %}
+            <li>No aid found.</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'request_aid' %}"><button>Request Aid</button></a>
+
+  </div>
+</div>
+{% endblock %}

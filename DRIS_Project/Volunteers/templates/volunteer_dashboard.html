@@ -1,0 +1,50 @@
+<!-- Looi Pei Yi 24071719 -->
+{% extends "base.html" %}
+{% block subtitle %}
+<div style="display: flex; align-items: center; gap: 50px;">
+    <span>Volunteer Dashboard</span>
+    <form action="{% url 'logout' %}" method="post" style="margin: 0;">
+        {% csrf_token %}
+        <button type="submit" style="padding: 4px 10px;">Logout</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block content %}
+<div style="display: flex; gap: 40px; justify-content: space-between;">
+  <div style="flex: 1;">
+<h3>Profile</h3>
+    {% if profile %}
+        <p><strong>Skills:</strong> {{ profile.skills }}</p>
+        <p><strong>Availability:</strong> {{ profile.availability }}</p>
+        <a href="{% url 'register_availability' %}"><button>Edit</button></a>
+    {% else %}
+        <p>No profile found.</p>
+        <a href="{% url 'register_availability' %}"><button>Register</button></a>
+    {% endif %}
+  </div>
+    <div style="flex: 1;">
+    <h3>My Assigned Tasks</h3>
+    <ul>
+        {% for task in assignments %}
+            <li>
+                <strong>Task:</strong> {{ task.task_description }}<br>
+                <strong>Disaster:</strong> {{ task.disaster }}<br>
+                <strong>Aid Request:</strong> {{ task.aid_request }} - {{ task.aid_request.description }}<br>
+                <strong>Status:</strong> {{ task.status }}<br>
+                <strong>Assigned At:</strong> {{ task.assigned_at|date:"Y-m-d H:i" }}<br><br>
+
+                {% if task.status != "Completed" %}
+                    <form method="post" action="{% url 'complete_task' task.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Mark as Completed</button>
+                    </form>
+                {% endif %}
+            </li>
+        {% empty %}
+            <li>No tasks assigned.</li>
+        {% endfor %}
+    </ul>
+        </div>
+    </div>
+{% endblock %}

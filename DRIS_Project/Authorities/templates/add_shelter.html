@@ -1,0 +1,12 @@
+<!-- Looi Pei Yi 24071719 -->
+{% extends "base.html" %}
+{% block subtitle %}<a href="{% url 'authority_dashboard' %}">Back to Dashboard</a>
+{% endblock %}
+{% block content %}
+<h3>Add New Shelter</h3>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Add Shelter</button>
+</form>
+{% endblock %}

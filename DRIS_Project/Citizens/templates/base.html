@@ -1,0 +1,28 @@
+<!-- Looi Pei Yi 24071719 -->
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DRIS Web</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+<body>
+    <div class="page-container">
+        <div class="top">
+            <img src="{% static 'images/NADMA logo.png' %}" alt="NADMA logo">
+            <h1>{% block title %}Disaster Response Information System (DRIS){% endblock %}</h1>
+            <h3>Emergency Hotline: 999</h3>
+        </div>
+        <div class="content">
+            <h3>{% block subtitle %}{% endblock %}</h3>
+            {% block content %}{% endblock %}
+        </div>
+
+        <footer>
+            <p>&copy; 2025 NADMA, LOOI PEI YI, 24071719</p>
+        </footer>
+    </div>
+</body>
+</html>
