@@ -1,12 +1,13 @@
 <!-- Looi Pei Yi 24071719 -->
 {% extends 'base.html' %}
-{% block subtitle %}Edit User Role for {{ profile.user.username }}{% endblock %}
-
+{% block subtitle %}
+<a href="{% url 'authority_dashboard' %}">Back to Dashboard</a>
+{% endblock %}
 {% block content %}
+<h3>Edit User Role for {{ profile.user.username }}</h3>
 <form method="post">
     {% csrf_token %}
     {{ form.as_p }}
     <button type="submit">Save</button>
-    <a href="{% url 'authority_dashboard' %}">Cancel</a>
 </form>
 {% endblock %}
