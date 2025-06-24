@@ -2,7 +2,7 @@
 {% extends "base.html" %}
 {% block subtitle %}
 <div style="display: flex; align-items: center; gap: 50px;">
-    <span>Authority Dashboard</span>
+    <span>Authority: {{ user.username }}</span>
     <form action="{% url 'logout' %}" method="post" style="margin: 0;">
         {% csrf_token %}
         <button type="submit" style="padding: 4px 10px;">Logout</button>
@@ -20,18 +20,28 @@
       <div style="display: flex; align-items: center; gap: 20px;">
         <span>{{ user.username }} | {{ user.email }} | Role: {{ user.userprofile.role }}</span>
 
+        <a href="{% url 'edit_user_role' user.id %}">
+          <button>Edit Role</button>
+        </a>
+
         {% if user.is_active %}
-        <form method="post" action="{% url 'deactivate_user' user.id %}" style="margin: 0;" onsubmit="return confirm('Are you sure you want to deactivate this user?');">
-            {% csrf_token %}
-            <button type="submit" >Deactivate</button>
+        <form method="post" action="{% url 'deactivate_user' user.id %}" style="margin: 0;"
+              onsubmit="return confirm('Are you sure you want to deactivate this user?');">
+          {% csrf_token %}
+          <button type="submit">Deactivate</button>
         </form>
         {% else %}
-        <span style="color: gray;">Account is deactivated</span>
+        <form method="post" action="{% url 'activate_user' user.id %}" style="margin: 0;"
+              onsubmit="return confirm('Reactivate this user?');">
+          {% csrf_token %}
+          <button type="submit" style="background-color: lightgreen;">Activate</button>
+        </form>
         {% endif %}
       </div>
-        <br>
+      <br>
     </li>
   {% endfor %}
+</ul>
 
 </ul>
 <h3>Aid Requests</h3>

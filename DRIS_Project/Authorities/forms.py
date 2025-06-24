@@ -19,3 +19,11 @@ class ShelterForm(forms.ModelForm):
     class Meta:
         model = Shelter
         fields = ['name', 'location', 'capacity', 'current_occupancy']
+
+class UserRoleForm(forms.ModelForm):
+    class Meta:
+        model = UserProfile
+        fields = ['role']
+        widgets = {
+            'role': forms.Select(attrs={'class': 'form-control'}),
+        }
